@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Girlfriend? 💖</title>
+    <meta name="description" content="ขอเป็นแฟนสุดพิเศษเพื่อเธอคนดี">
+    
+    <!-- Google Fonts for Cute Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Outfit:wght@300;400;600;800&family=Mitr:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Design Tokens & Theme Variables */
+        :root {
+            /* Red Theme Default */
+            --theme-red-gradient-1: #ffe5ec;
+            --theme-red-gradient-2: #ffcad4;
+            --theme-red-primary: #ff4d6d;
+            --theme-red-primary-hover: #ff758f;
+            --theme-red-secondary: #ff85a1;
+            --theme-red-text: #800f2f;
+            --theme-red-glow: rgba(255, 77, 109, 0.35);
+
+            /* Blue Theme Variables (Sky Blue / ฟ้า) */
+            --theme-blue-gradient-1: #e0f2fe;
+            --theme-blue-gradient-2: #bae6fd;
+            --theme-blue-primary: #0284c7;
+            --theme-blue-primary-hover: #0ea5e9;
+            --theme-blue-secondary: #38bdf8;
+            --theme-blue-text: #0369a1;
+            --theme-blue-glow: rgba(2, 132, 199, 0.35);
+
+            /* Green Theme Variables */
+            --theme-green-gradient-1: #e8f5e9;
+            --theme-green-gradient-2: #c8e6c9;
+            --theme-green-primary: #2e7d32;
+            --theme-green-primary-hover: #388e3c;
+            --theme-green-secondary: #4caf50;
+            --theme-green-text: #1b5e20;
+            --theme-green-glow: rgba(46, 125, 50, 0.35);
+
+            /* Default mappings (initially red) */
+            --bg-1: var(--theme-red-gradient-1);
+            --bg-2: var(--theme-red-gradient-2);
+            --primary-color: var(--theme-red-primary);
+            --primary-hover: var(--theme-red-primary-hover);
+            --secondary-color: var(--theme-red-secondary);
+            --text-color: var(--theme-red-text);
+            --accent-glow: var(--theme-red-glow);
+
+            --transition-speed: 0.3s;
+            --font-romantic: 'Itim', 'Mitr', 'Outfit', sans-serif;
+        }
+
+        /* Dynamic Theme Classes */
+        body.theme-red {
+            --bg-1: var(--theme-red-gradient-1);
+            --bg-2: var(--theme-red-gradient-2);
+            --primary-color: var(--theme-red-primary);
+            --primary-hover: var(--theme-red-primary-hover);
+            --secondary-color: var(--theme-red-secondary);
+            --text-color: var(--theme-red-text);
+            --accent-glow: var(--theme-red-glow);
+        }
+
+        body.theme-blue {
+            --bg-1: var(--theme-blue-gradient-1);
+            --bg-2: var(--theme-blue-gradient-2);
+            --primary-color: var(--theme-blue-primary);
+            --primary-hover: var(--theme-blue-primary-hover);
+            --secondary-color: var(--theme-blue-secondary);
+            --text-color: var(--theme-blue-text);
+            --accent-glow: var(--theme-blue-glow);
+        }
+
+        body.theme-green {
+            --bg-1: var(--theme-green-gradient-1);
+            --bg-2: var(--theme-green-gradient-2);
+            --primary-color: var(--theme-green-primary);
+            --primary-hover: var(--theme-green-primary-hover);
+            --secondary-color: var(--theme-green-secondary);
+            --text-color: var(--theme-green-text);
+            --accent-glow: var(--theme-green-glow);
+        }
+
+        /* Reset and Layout */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-romantic);
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background var(--transition-speed) ease;
+        }
+
+        /* Background Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Content Container */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 6px 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .theme-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background-color: var(--btn-color);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            outline: none;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .theme-btn.active {
+            transform: scale(1.25);
+            border-color: #333333;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Glass Card */
+        .card-container {
+            width: 100%;
+        }
+
+        .love-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 32px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            text-align: center;
+            animation: cardFloatIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        /* Floating Badges */
+        .badge-container {
+            position: absolute;
+            top: -15px;
+            left: 5%;
+            right: 5%;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            width: 90%;
+        }
+
+        .badge {
+            background: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .cat-badge { animation: badgeFloat 3s ease-in-out infinite alternate; }
+        .dog-badge { animation: badgeFloat 3.5s ease-in-out infinite alternate-reverse; }
+        .noodle-badge { animation: badgeFloat 2.7s ease-in-out infinite alternate 0.5s; }
+
+        /* Graphic Wrapper */
+        .image-wrapper {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 10px 0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-glow {
+            position: absolute;
+            inset: -6px;
+            background: radial-gradient(circle, var(--secondary-color), transparent 70%);
+            border-radius: 50%;
+            filter: blur(12px);
+            opacity: 0.6;
+            animation: pulseGlow 4s infinite alternate;
+            z-index: 1;
+        }
+
+        .cute-artwork-svg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: white;
+            border: 6px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cute-artwork-svg:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Dialogue box */
+        .dialogue-box {
+            width: 100%;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .speech-bubble {
+            background: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: 20px;
+            padding: 14px 20px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 11px 11px 0;
+            border-style: solid;
+            border-color: var(--secondary-color) transparent;
+            display: block;
+            width: 0;
+            z-index: -1;
+        }
+
+        #dialogue-text {
+            font-size: 1.35rem;
+            color: var(--text-color);
+            font-weight: 600;
+            line-height: 1.4;
+            word-break: break-word;
+            animation: textPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Buttons Group */
+        .button-group {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px;
+            position: relative;
+        }
+
+        .btn {
+            font-family: var(--font-romantic);
+            padding: 12px 28px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.2s ease, 
+                        background-color 0.2s ease, 
+                        width 0.2s, height 0.2s, font-size 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 6px 20px var(--accent-glow);
+            z-index: 10;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            z-index: 5;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), scale 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Utilities */
+        .pulse-animation {
+            animation: buttonPulse 2s infinite alternate;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-text {
+            font-family: var(--font-romantic);
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.05rem;
+            text-decoration: underline;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-text:hover {
+            opacity: 1;
+        }
+
+        .romantic-footer {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes cardFloatIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes badgeFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.4; transform: scale(0.95); }
+            100% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        @keyframes buttonPulse {
+            0% { transform: scale(1); box-shadow: 0 6px 20px var(--accent-glow); }
+            100% { transform: scale(1.05); box-shadow: 0 10px 30px var(--accent-glow); }
+        }
+
+        @keyframes textPop {
+            0% { opacity: 0.3; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 400px) {
+            .love-card { padding: 24px 16px; }
+            .image-wrapper { width: 200px; height: 200px; }
+            .speech-bubble { padding: 10px 14px; }
+            #dialogue-text { font-size: 1.15rem; }
+            .btn { padding: 10px 20px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body class="theme-red">
+    <!-- Particles Canvas background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Controls Topbar -->
+        <header class="top-bar">
+            <button id="sound-btn" class="icon-btn" title="เปิด/ปิดเสียงเพลง" aria-label="Toggle Sound">
+                <span class="icon">🔇</span>
+            </button>
+            <div class="theme-selector">
+                <button class="theme-btn active" data-theme="red" style="--btn-color: #ff4d6d;" title="ธีมสีแดงกุหลาบ"></button>
+                <button class="theme-btn" data-theme="blue" style="--btn-color: #00b4d8;" title="ธีมสีฟ้านวล"></button>
+                <button class="theme-btn" data-theme="green" style="--btn-color: #2a9d8f;" title="ธีมสีเขียวมิ้นต์"></button>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="card-container">
+            <div class="love-card">
+                <!-- Badges -->
+                <div class="badge-container">
+                    <span class="badge cat-badge" title="ชอบแมว">🐱</span>
+                    <span class="badge noodle-badge" title="ชอบกินเส้น">🍜</span>
+                    <span class="badge dog-badge" title="ชอบหมา">🐶</span>
+                </div>
+
+                <!-- Custom Vector Artwork: Cat & Dog sharing noodles -->
+                <div class="image-wrapper">
+                    <div class="image-glow"></div>
+                    <div class="cute-artwork-svg">
+                        <svg viewBox="0 0 300 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft circular glow background -->
+                            <circle cx="150" cy="150" r="130" fill="#fff9fb" opacity="0.9"/>
+                            <circle cx="150" cy="150" r="115" fill="none" stroke="#ffe3e8" stroke-width="3" stroke-dasharray="6 4"/>
+
+                            <!-- Cute background elements -->
+                            <!-- Floating Hearts -->
+                            <path d="M 60,80 C 55,70 45,70 60,95 C 75,70 65,70 60,80 Z" fill="#ff4d6d" opacity="0.85"/>
+                            <path d="M 240,90 C 235,80 225,80 240,105 C 255,80 245,80 240,90 Z" fill="#ff4d6d" opacity="0.85"/>
+                            <path d="M 150,55 C 145,43 135,43 150,68 C 165,43 155,43 150,55 Z" fill="#ff4d6d" opacity="0.9"/>
+
+                            <!-- Left: Cute White Cat -->
+                            <g id="cute-cat">
+                                <!-- Body -->
+                                <ellipse cx="100" cy="205" rx="34" ry="28" fill="#f8f9fa" stroke="#e9ecef" stroke-width="1.5"/>
+                                <!-- Head -->
+                                <circle cx="100" cy="145" r="32" fill="#ffffff" stroke="#e9ecef" stroke-width="1.5"/>
+                                <!-- Cat Ears -->
+                                <polygon points="73,125 65,98 88,118" fill="#ffffff" stroke="#e9ecef" stroke-width="1.5"/>
+                                <polygon points="74,123 68,103 86,118" fill="#ffccd5"/>
+                                <polygon points="127,125 135,98 112,118" fill="#ffffff" stroke="#e9ecef" stroke-width="1.5"/>
+                                <polygon points="126,123 132,103 114,118" fill="#ffccd5"/>
+                                <!-- Eyes -->
+                                <circle cx="90" cy="143" r="3" fill="#2b2d42"/>
+                                <circle cx="89" cy="141" r="1" fill="#ffffff"/>
+                                <circle cx="110" cy="143" r="3" fill="#2b2d42"/>
+                                <circle cx="109" cy="141" r="1" fill="#ffffff"/>
+                                <!-- Whiskers -->
+                                <line x1="62" y1="147" x2="47" y2="145" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="62" y1="151" x2="49" y2="153" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="138" y1="147" x2="153" y2="145" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round"/>
+                                <line x1="138" y1="151" x2="151" y2="153" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round"/>
+                                <!-- Pink cheeks -->
+                                <ellipse cx="84" cy="151" rx="4" ry="2.5" fill="#ff85a1" opacity="0.6"/>
+                                <ellipse cx="116" cy="151" rx="4" ry="2.5" fill="#ff85a1" opacity="0.6"/>
+                                <!-- Snout -->
+                                <path d="M 98,147 Q 100,149 102,147 Q 104,149 106,147" fill="none" stroke="#2b2d42" stroke-width="2" stroke-linecap="round"/>
+                                <!-- Paw -->
+                                <ellipse cx="120" cy="208" rx="8" ry="6" fill="#ffffff" stroke="#e9ecef" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Right: Cute Brown Puppy -->
+                            <g id="cute-dog">
+                                <!-- Body -->
+                                <ellipse cx="200" cy="205" rx="34" ry="28" fill="#e9d8a6" stroke="#e07a5f" stroke-width="1.5"/>
+                                <!-- Head -->
+                                <circle cx="200" cy="145" r="32" fill="#f4f1de" stroke="#e07a5f" stroke-width="1.5"/>
+                                <!-- Floppy ears -->
+                                <path d="M 169,130 C 158,130 152,160 162,170 C 172,180 178,150 169,130 Z" fill="#e07a5f"/>
+                                <path d="M 231,130 C 242,130 248,160 238,170 C 228,180 222,150 231,130 Z" fill="#e07a5f"/>
+                                <!-- Eyes -->
+                                <circle cx="190" cy="143" r="3" fill="#2b2d42"/>
+                                <circle cx="189" cy="141" r="1" fill="#ffffff"/>
+                                <circle cx="210" cy="143" r="3" fill="#2b2d42"/>
+                                <circle cx="209" cy="141" r="1" fill="#ffffff"/>
+                                <!-- Cheeks blush -->
+                                <ellipse cx="184" cy="151" rx="4" ry="2.5" fill="#ff85a1" opacity="0.5"/>
+                                <ellipse cx="216" cy="151" rx="4" ry="2.5" fill="#ff85a1" opacity="0.5"/>
+                                <!-- Nose/Snout -->
+                                <polygon points="197,148 203,148 200,151" fill="#2b2d42"/>
+                                <path d="M 196,153 Q 200,156 204,153" fill="none" stroke="#2b2d42" stroke-width="1.8" stroke-linecap="round"/>
+                                <!-- Paw -->
+                                <ellipse cx="180" cy="208" rx="8" ry="6" fill="#f4f1de" stroke="#e07a5f" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Center: Steaming bowl of noodles -->
+                            <g id="noodle-bowl" transform="translate(0, 10)">
+                                <!-- Steam lines -->
+                                <path d="M 138,175 Q 134,165 138,155 T 138,142" fill="none" stroke="#ececec" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                                <path d="M 150,172 Q 146,162 150,152 T 150,139" fill="none" stroke="#ececec" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                                <path d="M 162,175 Q 158,168 162,158 T 162,145" fill="none" stroke="#ececec" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                                
+                                <!-- Red bowl -->
+                                <path d="M 120,185 C 120,218 180,218 180,185 Z" fill="#e63946" stroke="#c1121f" stroke-width="1.5"/>
+                                <ellipse cx="150" cy="185" rx="30" ry="6" fill="#ffb703"/>
+                                <!-- Noodles hanging from bowl to mouth -->
+                                <path d="M 137,185 Q 120,180 112,158" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 163,185 Q 180,180 188,158" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Bowl detail ring -->
+                                <line x1="135" y1="200" x2="165" y2="200" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Speech dialogue -->
+                <div class="dialogue-box">
+                    <div class="speech-bubble">
+                        <p id="dialogue-text">เป็นแฟนกับเค้าไหมครับ? 🥺👉👈</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group" id="btn-group">
+                    <button id="btn-yes" class="btn btn-primary pulse-animation">เป็น</button>
+                    <button id="btn-no" class="btn btn-secondary">ไม่เป็น</button>
+                </div>
+
+                <!-- Replay Button -->
+                <div id="reset-container" class="hidden">
+                    <button id="btn-reset" class="btn-text">เริ่มถามใหม่ 🔄</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="romantic-footer">
+            <p>Made with 💖 for you</p>
+        </footer>
+    </div>
+
+    <!-- Self-contained Controller Code -->
+    <script>
+        // Web Audio Synthesizer
+        class SoundSynth {
+            constructor() {
+                this.ctx = null;
+                this.muted = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.muted = !this.muted;
+                if (!this.muted) {
+                    this.init();
+                    this.playChime();
+                }
+                return this.muted;
+            }
+
+            playTone(freqStart, freqEnd, duration, type = 'sine') {
+                if (this.muted) return;
+                this.init();
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gainNode = this.ctx.createGain();
+
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freqStart, this.ctx.currentTime);
+                    if (freqEnd && freqEnd !== freqStart) {
+                        osc.frequency.exponentialRampToValueAtTime(freqEnd, this.ctx.currentTime + duration);
+                    }
+
+                    gainNode.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+                    osc.connect(gainNode);
+                    gainNode.connect(this.ctx.destination);
+
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {
+                    console.error('Audio Synth Error', e);
+                }
+            }
+
+            playPop() { this.playTone(800, 1000, 0.08, 'triangle'); }
+            playBoing() { this.playTone(300, 120, 0.25, 'sine'); }
+            playSadChime() { this.playTone(180, 90, 0.5, 'sawtooth'); }
+
+            playChime() {
+                if (this.muted) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        this.playTone(freq, freq + 20, 0.2, 'sine');
+                    }, idx * 100);
+                });
+            }
+
+            playLoveFanfare() {
+                if (this.muted) return;
+                this.playChime();
+                setTimeout(() => {
+                    const arpeggio = [587.33, 739.99, 880.00, 1174.66]; // D5, F#5, A5, D6
+                    arpeggio.forEach((freq, idx) => {
+                        setTimeout(() => {
+                            this.playTone(freq, freq * 1.05, 0.3, 'sine');
+                        }, idx * 80);
+                    });
+                }, 400);
+            }
+        }
+
+        const sound = new SoundSynth();
+
+        // Particles System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let acceptedState = false;
+
+        const particleColors = {
+            red: ['#ff4d6d', '#ff758f', '#ff85a1', '#f72585', '#ffb3c1'],
+            blue: ['#00b4d8', '#90e0ef', '#0077b6', '#3a86c8', '#ade8f4'],
+            green: ['#2a9d8f', '#a8dadc', '#457b9d', '#2e7d32', '#e9c46a']
+        };
+
+        class Particle {
+            constructor(isBurst = false) {
+                this.reset(isBurst);
+            }
+
+            reset(isBurst = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = isBurst ? canvas.height + Math.random() * 50 : canvas.height + Math.random() * 100;
+                this.size = Math.random() * 14 + 10;
+                this.speedY = -(Math.random() * 2 + 1);
+                this.speedX = Math.random() * 1.5 - 0.75;
+                this.swingAmplitude = Math.random() * 2 + 1;
+                this.swingSpeed = Math.random() * 0.02 + 0.01;
+                this.swingOffset = Math.random() * Math.PI * 2;
+
+                let activeTheme = 'red';
+                if (document.body.classList.contains('theme-blue')) activeTheme = 'blue';
+                if (document.body.classList.contains('theme-green')) activeTheme = 'green';
+
+                const colors = [...particleColors.red, ...particleColors.blue, ...particleColors.green];
+                this.color = Math.random() < 0.7 
+                    ? particleColors[activeTheme][Math.floor(Math.random() * particleColors[activeTheme].length)]
+                    : colors[Math.floor(Math.random() * colors.length)];
+
+                this.type = Math.random() < 0.5 ? 'heart' : 'flower';
+                this.opacity = Math.random() * 0.4 + 0.6;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = Math.random() * 0.02 - 0.01;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.swingOffset += this.swingSpeed;
+                this.x += this.speedX + Math.sin(this.swingOffset) * this.swingAmplitude * 0.05;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y < canvas.height * 0.3) {
+                    this.opacity -= 0.005;
+                }
+
+                if (this.y < -30 || this.opacity <= 0) {
+                    this.reset(acceptedState);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+
+                if (this.type === 'heart') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size / 2, -this.size / 2, -this.size, this.size / 3, 0, this.size);
+                    ctx.bezierCurveTo(this.size, this.size / 3, this.size / 2, -this.size / 2, 0, 0);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    const petals = 5;
+                    for (let i = 0; i < petals; i++) {
+                        const angle = (i * 2 * Math.PI) / petals;
+                        const petalX = Math.cos(angle) * (this.size * 0.5);
+                        const petalY = Math.sin(angle) * (this.size * 0.5);
+                        ctx.arc(petalX, petalY, this.size * 0.35, 0, 2 * Math.PI);
+                    }
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 0.25, 0, 2 * Math.PI);
+                    ctx.fillStyle = '#ffb703';
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initParticles() {
+            particles = [];
+            const count = acceptedState ? 80 : 15;
+            for (let i = 0; i < count; i++) {
+                const p = new Particle();
+                p.y = Math.random() * canvas.height;
+                particles.push(p);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        function triggerBurst() {
+            acceptedState = true;
+            const extra = 80;
+            for (let i = 0; i < extra; i++) {
+                particles.push(new Particle(true));
+            }
+        }
+
+        initParticles();
+        animate();
+
+        // DOM Interactions
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const dialogueText = document.getElementById('dialogue-text');
+        const resetContainer = document.getElementById('reset-container');
+        const btnReset = document.getElementById('btn-reset');
+        const soundBtn = document.getElementById('sound-btn');
+        const themeBtns = document.querySelectorAll('.theme-btn');
+
+        let noClickCount = 0;
+
+        // Theme Switch
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                themeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const theme = btn.getAttribute('data-theme');
+                document.body.className = '';
+                document.body.classList.add(`theme-${theme}`);
+                sound.playPop();
+            });
+        });
+
+        // Sound Switch
+        soundBtn.addEventListener('click', () => {
+            const isMuted = sound.toggle();
+            soundBtn.querySelector('.icon').textContent = isMuted ? '🔇' : '🔊';
+        });
+
+        // Hover Sounds
+        btnYes.addEventListener('mouseenter', () => sound.playPop());
+        btnNo.addEventListener('mouseenter', () => sound.playPop());
+
+        // YES Action
+        btnYes.addEventListener('click', () => {
+            sound.playLoveFanfare();
+            dialogueText.textContent = 'เค้าจะเป็นแฟนที่ดีที่สุดเลย! 💖🌹✨';
+            triggerBurst();
+
+            btnNo.style.display = 'none';
+            btnYes.style.transform = 'scale(1.2)';
+            btnYes.disabled = true;
+            btnYes.classList.remove('pulse-animation');
+
+            setTimeout(() => {
+                resetContainer.classList.remove('hidden');
+            }, 2000);
+        });
+
+        // NO Action
+        btnNo.addEventListener('click', () => {
+            noClickCount++;
+
+            // Dynamic random coordinates for button shifting
+            const randomX = (Math.random() * 60 - 30);
+            const randomY = (Math.random() * 40 - 20);
+
+            if (noClickCount === 1) {
+                sound.playBoing();
+                dialogueText.textContent = 'คิดดีๆ 🤔';
+                
+                btnNo.style.transform = `scale(0.8) translate(${randomX}px, ${randomY}px)`;
+                btnYes.style.transform = 'scale(1.15)';
+            } 
+            else if (noClickCount === 2) {
+                sound.playBoing();
+                dialogueText.textContent = 'เอ้าดีน้าาาา 🥺';
+
+                btnNo.style.transform = `scale(0.65) translate(${randomX}px, ${randomY}px)`;
+                btnYes.style.transform = 'scale(1.35)';
+            } 
+            else if (noClickCount === 3) {
+                sound.playBoing();
+                dialogueText.textContent = 'ก็ได้ยอมแล้ว 😔';
+
+                btnNo.style.transform = `scale(0.45) translate(${randomX}px, ${randomY}px)`;
+                btnYes.style.transform = 'scale(1.6)';
+            } 
+            else if (noClickCount >= 4) {
+                sound.playSadChime();
+                dialogueText.textContent = 'ขอโทษที่คิดไปไกล... 💔';
+
+                btnNo.style.display = 'none';
+                btnYes.style.transform = 'none';
+                btnYes.classList.remove('pulse-animation');
+                resetContainer.classList.remove('hidden');
+            }
+        });
+
+        // RESET Action
+        btnReset.addEventListener('click', () => {
+            noClickCount = 0;
+            acceptedState = false;
+            initParticles();
+
+            dialogueText.textContent = 'เป็นแฟนกับเค้าไหมครับ? 🥺👉👈';
+            
+            btnNo.style.display = 'flex';
+            btnNo.style.transform = 'none';
+            
+            btnYes.disabled = false;
+            btnYes.style.display = 'flex';
+            btnYes.style.transform = 'none';
+            btnYes.classList.add('pulse-animation');
+
+            resetContainer.classList.add('hidden');
+            sound.playChime();
+        });
+    </script>
+</body>
+</html>
